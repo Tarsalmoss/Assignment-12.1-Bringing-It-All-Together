@@ -1,0 +1,158 @@
+<!--
+Name: Ian Andalon
+File to check for new code: index.html
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Sets the character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Sets the title of the webpage -->
+    <title>Favorite Game Validator</title>
+
+    <!-- Internal CSS for creative design -->
+    <style>
+        /* Style for the whole page */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* Style for the main container */
+        .container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            margin: auto;
+        }
+
+        /* Style for input fields */
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        /* Style for submit button */
+        button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Style for message output */
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Style for the image */
+        img {
+            width: 150px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main container -->
+    <div class="container">
+
+        <!-- Page heading -->
+        <h1>Favorite Game Checker</h1>
+
+        <!-- Short description -->
+        <p>Enter your name and favorite video game</p>
+
+        <!-- Form for user input (required) -->
+        <form method="post" onsubmit="return validateForm();">
+
+            <!-- Input for user's name -->
+            <input type="text" id="userName" placeholder="Your Name">
+
+            <!-- Input for favorite game -->
+            <input type="text" id="gameName" placeholder="Favorite Game">
+
+            <!-- Submit button -->
+            <button type="submit">Submit</button>
+        </form>
+
+        <!-- Message area using innerHTML -->
+        <div id="message"></div>
+
+        <!-- Creative image element -->
+        <img src="https://i.imgur.com/5b6pK9B.png" alt="Game Controller">
+
+    </div>
+
+    <!-- JavaScript section -->
+    <script>
+        // Object that stores allowed games
+        var gameDatabase = {
+            games: ["minecraft", "fortnite", "roblox", "valorant"]
+        };
+
+        // Function that runs when the form is submitted
+        function validateForm() {
+
+            // Get the user's name from the input field
+            var name = document.getElementById("userName").value;
+
+            // Get the game name from the input field
+            var game = document.getElementById("gameName").value;
+
+            // Convert inputs to lowercase for validation
+            var nameLower = name.toLowerCase();
+            var gameLower = game.toLowerCase();
+
+            // Message variable to send to innerHTML
+            var outputMessage = "";
+
+            // Check if either input is empty
+            if (nameLower === "" || gameLower === "") {
+                outputMessage = "Please fill out both fields.";
+            }
+            else {
+                // Variable to track if game is found
+                var gameFound = false;
+
+                // Loop through the game list
+                for (var i = 0; i < gameDatabase.games.length; i++) {
+
+                    // Check if the user's game matches the list
+                    if (gameLower === gameDatabase.games[i]) {
+                        gameFound = true;
+                    }
+                }
+
+                // Decision logic based on game result
+                if (gameFound) {
+                    outputMessage = "Nice choice, " + name + "! " + game + " is a popular game!";
+                }
+                else {
+                    outputMessage = "Hey " + name + ", " + game + " sounds unique!";
+                }
+            }
+
+            // Display message using innerHTML (required)
+            document.getElementById("message").innerHTML = outputMessage;
+
+            // Prevent page refresh
+            return false;
+        }
+    </script>
+
+</body>
+</html>
