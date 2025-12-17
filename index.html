@@ -11,7 +11,7 @@ File to check for new code: index.html
     <meta charset="UTF-8">
 
     <!-- Sets the title of the webpage -->
-    <title>Favorite Game Validator</title>
+    <title>Favorite Game Checker</title>
 
     <!-- Internal CSS for creative design -->
     <style>
@@ -57,9 +57,9 @@ File to check for new code: index.html
             font-weight: bold;
         }
 
-        /* Style for the image */
+        /* Style for the GIF */
         img {
-            width: 150px;
+            width: 180px;
             margin-top: 20px;
         }
     </style>
@@ -76,7 +76,7 @@ File to check for new code: index.html
         <!-- Short description -->
         <p>Enter your name and favorite video game</p>
 
-        <!-- Form for user input (required) -->
+        <!-- Form for user input -->
         <form method="post" onsubmit="return validateForm();">
 
             <!-- Input for user's name -->
@@ -92,8 +92,8 @@ File to check for new code: index.html
         <!-- Message area using innerHTML -->
         <div id="message"></div>
 
-        <!-- Creative image element -->
-        <img src="https://i.imgur.com/5b6pK9B.png" alt="Game Controller">
+        <!-- GIF image (creative element) -->
+        <img src="gumball.gif" alt="Gumball GIF">
 
     </div>
 
@@ -107,49 +107,46 @@ File to check for new code: index.html
         // Function that runs when the form is submitted
         function validateForm() {
 
-            // Get the user's name from the input field
+            // Get the user's name
             var name = document.getElementById("userName").value;
 
-            // Get the game name from the input field
+            // Get the user's favorite game
             var game = document.getElementById("gameName").value;
 
-            // Convert inputs to lowercase for validation
+            // Convert strings to lowercase for checking
             var nameLower = name.toLowerCase();
             var gameLower = game.toLowerCase();
 
-            // Message variable to send to innerHTML
+            // Variable for output message
             var outputMessage = "";
 
-            // Check if either input is empty
+            // Validation for empty inputs
             if (nameLower === "" || gameLower === "") {
                 outputMessage = "Please fill out both fields.";
-            }
-            else {
-                // Variable to track if game is found
+            } else {
+
+                // Variable to track if game exists
                 var gameFound = false;
 
                 // Loop through the game list
                 for (var i = 0; i < gameDatabase.games.length; i++) {
-
-                    // Check if the user's game matches the list
                     if (gameLower === gameDatabase.games[i]) {
                         gameFound = true;
                     }
                 }
 
-                // Decision logic based on game result
+                // Decision logic result
                 if (gameFound) {
                     outputMessage = "Nice choice, " + name + "! " + game + " is a popular game!";
-                }
-                else {
+                } else {
                     outputMessage = "Hey " + name + ", " + game + " sounds unique!";
                 }
             }
 
-            // Display message using innerHTML (required)
+            // Display message using innerHTML
             document.getElementById("message").innerHTML = outputMessage;
 
-            // Prevent page refresh
+            // Stop form from refreshing the page
             return false;
         }
     </script>
